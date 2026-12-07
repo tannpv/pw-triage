@@ -4,6 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { renderMarkdown } from "../render/markdown.js";
+import { resolveInsideRoot } from "./safe-path.js";
 import { runTriage } from "../triage/run.js";
 import type { TriagedFailure } from "../triage/triage.js";
 
@@ -15,15 +16,6 @@ const SERVER_VERSION = "0.1.0";
  * to the directory the server was started in (override with PW_TRIAGE_ROOT).
  */
 const ROOT = path.resolve(process.env.PW_TRIAGE_ROOT ?? process.cwd());
-
-function resolveReportPath(requested: string): string {
-  const resolved = path.resolve(ROOT, requested);
-  const relative = path.relative(ROOT, resolved);
-  if (relative.startsWith("..") || path.isAbsolute(relative)) {
-    throw new Error(`Report path must be inside ${ROOT}`);
-  }
-  return resolved;
-}
 
 const reportArgs = {
   reportPath: z.string().describe("Path to a Playwright JSON report, relative to the project root."),
@@ -61,7 +53,7 @@ server.registerTool(
   },
   async ({ reportPath, useLlm }) => {
     try {
-      return text(renderMarkdown(await runTriage(resolveReportPath(reportPath), { useLlm: useLlm ?? false })));
+      return text(renderMarkdown(await runTriage(await resolveInsideRoot(ROOT, reportPath), { useLlm: useLlm ?? false })));
     } catch (error) {
       return errorText(error);
     }
@@ -76,7 +68,7 @@ server.registerTool(
   },
   async ({ reportPath, useLlm }) => {
     try {
-      const result = await runTriage(resolveReportPath(reportPath), { useLlm: useLlm ?? false });
+      const result = await runTriage(await resolveInsideRoot(ROOT, reportPath), { useLlm: useLlm ?? false });
       return text(JSON.stringify(result.failures.map(summarize), null, 2));
     } catch (error) {
       return errorText(error);
@@ -92,7 +84,7 @@ server.registerTool(
   },
   async ({ reportPath, useLlm, failureId }) => {
     try {
-      const result = await runTriage(resolveReportPath(reportPath), { useLlm: useLlm ?? false });
+      const result = await runTriage(await resolveInsideRoot(ROOT, reportPath), { useLlm: useLlm ?? false });
       const failure = result.failures.find((f) => f.id === failureId);
       if (!failure) return errorText(new Error(`No failure with id "${failureId}". Call list_failures for valid ids.`));
       return text(JSON.stringify(failure, null, 2));
@@ -110,7 +102,7 @@ server.registerTool(
   },
   async ({ reportPath, useLlm }) => {
     try {
-      const result = await runTriage(resolveReportPath(reportPath), { useLlm: useLlm ?? false });
+      const result = await runTriage(await resolveInsideRoot(ROOT, reportPath), { useLlm: useLlm ?? false });
       const groups = result.clusters.map((c) => ({ signature: c.signature, failures: c.failures.map(summarize) }));
       return text(JSON.stringify(groups, null, 2));
     } catch (error) {
