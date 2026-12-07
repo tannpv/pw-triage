@@ -1,0 +1,46 @@
+{
+  "name": "pw-triage",
+  "version": "0.1.0",
+  "description": "Triage Playwright test failures: classify (real bug, flaky, environment, test bug), group by root cause, explain. CLI + MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "pw-triage": "dist/cli.js",
+    "pw-triage-mcp": "dist/mcp/server.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx evals/run-evals.ts",
+    "demo": "tsx src/cli.ts test/fixtures/sample-report.json"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "flaky-tests",
+    "triage",
+    "mcp",
+    "llm"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

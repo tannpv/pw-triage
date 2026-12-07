@@ -1,0 +1,211 @@
+{
+  "config": {},
+  "suites": [
+    {
+      "title": "shop.spec.ts",
+      "file": "shop.spec.ts",
+      "line": 0,
+      "column": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "shop",
+          "file": "shop.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "user can log in",
+              "ok": true,
+              "tags": [],
+              "id": "a1",
+              "file": "shop.spec.ts",
+              "line": 5,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "expected",
+                  "results": [
+                    { "workerIndex": 0, "status": "passed", "duration": 812, "errors": [], "stdout": [], "stderr": [], "retry": 0, "startTime": "2026-12-07T10:00:00.000Z", "attachments": [] }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "checkout completes",
+              "ok": true,
+              "tags": [],
+              "id": "a2",
+              "file": "shop.spec.ts",
+              "line": 14,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "flaky",
+                  "results": [
+                    {
+                      "workerIndex": 1, "status": "timedOut", "duration": 30012, "retry": 0, "stdout": [], "stderr": [], "startTime": "2026-12-07T10:00:01.000Z", "attachments": [],
+                      "error": { "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m", "stack": "Error: Test timeout of 30000ms exceeded." },
+                      "errors": [{ "message": "Test timeout of 30000ms exceeded." }]
+                    },
+                    { "workerIndex": 2, "status": "passed", "duration": 2140, "errors": [], "stdout": [], "stderr": [], "retry": 1, "startTime": "2026-12-07T10:00:32.000Z", "attachments": [] }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "order history loads",
+              "ok": false,
+              "tags": [],
+              "id": "a3",
+              "file": "shop.spec.ts",
+              "line": 25,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 3, "status": "failed", "duration": 640, "retry": 0, "stdout": [], "stderr": [], "startTime": "2026-12-07T10:00:03.000Z", "attachments": [],
+                      "error": { "message": "Error: apiRequestContext.get: 500 Internal Server Error\nGET http://localhost:3000/api/users/42/orders", "stack": "Error: apiRequestContext.get: 500 Internal Server Error\n    at /app/tests/shop.spec.ts:27:31" },
+                      "errors": [{ "message": "Error: apiRequestContext.get: 500 Internal Server Error" }]
+                    },
+                    {
+                      "workerIndex": 4, "status": "failed", "duration": 602, "retry": 1, "stdout": [], "stderr": [], "startTime": "2026-12-07T10:00:04.000Z", "attachments": [],
+                      "error": { "message": "Error: apiRequestContext.get: 500 Internal Server Error\nGET http://localhost:3000/api/users/42/orders", "stack": "Error: apiRequestContext.get: 500 Internal Server Error\n    at /app/tests/shop.spec.ts:27:31" },
+                      "errors": [{ "message": "Error: apiRequestContext.get: 500 Internal Server Error" }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "invoice download works",
+              "ok": false,
+              "tags": [],
+              "id": "a4",
+              "file": "shop.spec.ts",
+              "line": 33,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 5, "status": "failed", "duration": 588, "retry": 0, "stdout": [], "stderr": [], "startTime": "2026-12-07T10:00:05.000Z", "attachments": [],
+                      "error": { "message": "Error: apiRequestContext.get: 500 Internal Server Error\nGET http://localhost:3000/api/users/77/invoices", "stack": "Error: apiRequestContext.get: 500 Internal Server Error\n    at /app/tests/shop.spec.ts:35:31" },
+                      "errors": [{ "message": "Error: apiRequestContext.get: 500 Internal Server Error" }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "search shows results",
+              "ok": false,
+              "tags": [],
+              "id": "a5",
+              "file": "shop.spec.ts",
+              "line": 41,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 6, "status": "failed", "duration": 1203, "retry": 0, "stdout": [], "stderr": [], "startTime": "2026-12-07T10:00:06.000Z", "attachments": [],
+                      "error": { "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Search' }) resolved to 2 elements", "stack": "Error: locator.click: strict mode violation\n    at /app/tests/shop.spec.ts:43:52" },
+                      "errors": [{ "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Search' }) resolved to 2 elements" }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "recommendations load",
+              "ok": false,
+              "tags": [],
+              "id": "a6",
+              "file": "shop.spec.ts",
+              "line": 50,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 7, "status": "failed", "duration": 45, "retry": 0, "stdout": [], "stderr": [], "startTime": "2026-12-07T10:00:07.000Z", "attachments": [],
+                      "error": { "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4100/recommendations", "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED\n    at /app/tests/shop.spec.ts:51:16" },
+                      "errors": [{ "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4100/recommendations" }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "admin can refund",
+              "ok": true,
+              "tags": [],
+              "id": "a7",
+              "file": "shop.spec.ts",
+              "line": 58,
+              "column": 7,
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [{ "type": "skip", "description": "needs admin fixture" }],
+                  "expectedStatus": "skipped",
+                  "projectName": "chromium",
+                  "projectId": "chromium",
+                  "status": "skipped",
+                  "results": [
+                    { "workerIndex": -1, "status": "skipped", "duration": 0, "errors": [], "stdout": [], "stderr": [], "retry": 0, "startTime": "2026-12-07T10:00:08.000Z", "attachments": [] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T10:00:00.000Z",
+    "duration": 41250,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 4,
+    "flaky": 1
+  }
+}

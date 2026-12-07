@@ -1,0 +1,12 @@
+export { loadConfig, type TriageConfig } from "./config.js";
+export { loadReport, normalizeReport } from "./report/normalize.js";
+export * from "./report/types.js";
+export { clusterFailures, errorSignature, type FailureCluster } from "./cluster/signature.js";
+export * from "./triage/categories.js";
+export * from "./triage/classification.js";
+export { RULES, classifyByRules, type TriageRule } from "./triage/rules.js";
+export { ClaudeClassifier } from "./triage/llm-classifier.js";
+export { checkRun, RunFindingKind, Severity, type RunFinding } from "./triage/run-checks.js";
+export { triageReport, classifyFailure, type TriageResult, type TriagedFailure } from "./triage/triage.js";
+export { runTriage } from "./triage/run.js";
+export { renderMarkdown } from "./render/markdown.js";
